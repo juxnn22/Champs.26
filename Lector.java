@@ -1,0 +1,46 @@
+package Data;
+
+import Entidades.Futbolista;
+import java.util.ArrayList;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class Lector {
+    
+    public static ArrayList<Futbolista> leerArchivo(String ruta) {
+        ArrayList<Futbolista> lista = new ArrayList<>();
+        
+        try (BufferedReader br = new BufferedReader(new FileReader(ruta))) {
+            String linea;
+            
+            String primera = br.readLine();
+            
+            while ((linea = br.readLine()) != null) {
+                String[] partes = linea.split(",");
+                
+                if (partes.length == 8) {
+                    String nombre = partes[0].trim();
+                    String posicion = partes[1].trim();
+                    int precio = Integer.parseInt(partes[2].trim());
+                    int velocidad = Integer.parseInt(partes[3].trim());
+                    int disparo = Integer.parseInt(partes[4].trim());
+                    int pase = Integer.parseInt(partes[5].trim());
+                    int defensa = Integer.parseInt(partes[6].trim());
+                    int atajada = Integer.parseInt(partes[7].trim());
+                    
+                    Futbolista f = new Futbolista(nombre,posicion,precio,velocidad,disparo,pase,defensa,atajada);
+                    lista.add(f);
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Ha ocurrido un error en la lectura del archivo: " + e.getMessage());
+        } catch (NumberFormatException e) {
+            System.err.println("Error de formato: " + e.getMessage());
+        } catch (Exception e) {
+            System.err.println("Ha ocurrido un error.");
+        }
+        
+        return lista;
+    }
+}
