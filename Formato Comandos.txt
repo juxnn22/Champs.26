@@ -1,0 +1,79 @@
+=======================================================================
+          DOCUMENTACIÓN DEL PROTOCOLO DE RED - CHAMPIONS GAME
+=======================================================================
+Este archivo contiene la especificación de todos los comandos de red
+que se transmiten a través de Sockets entre el Servidor y el Cliente.
+
+REGLA GENERAL DEL FORMATO:
+-> [ACCION]:[DATO]
+-> El separador principal obligatorio es el carácter de dos puntos (:)
+-> Las acciones deben escribirse siempre en MAYÚSCULAS.
+-> Si una acción requiere múltiples sub-datos, estos se separarán por comas (,).
+
+-----------------------------------------------------------------------
+FASE 1: CONEXIÓN E INICIALIZACIÓN
+-----------------------------------------------------------------------
+
+Comando: REGISTRAR_DT
+- Remitente: Ambos (Servidor / Cliente)
+- Formato:   REGISTRAR_DT:[Nombre_Del_Director]
+- Ejemplo:   REGISTRAR_DT:Chita Sanvicente
+- Uso:       Informa al rival el nombre del Director Técnico que se acaba
+             de crear localmente.
+
+Comando: RESERVAR_PAIS
+- Remitente: Ambos (Servidor / Cliente)
+- Formato:   RESERVAR_PAIS:[Nombre_Enum_Del_Pais]
+- Ejemplo:   RESERVAR_PAIS:VENEZUELA
+- Uso:       Notifica la selección nacional escogida por el usuario para 
+             que la otra computadora la bloquee en su JComboBox y evite
+             que ambos elijan el mismo país.
+
+-----------------------------------------------------------------------
+FASE 2: MERCADO DE FICHAJES (EN TIEMPO REAL)
+-----------------------------------------------------------------------
+
+Comando: MERCADO_COMPRA
+- Remitente: Ambos (Servidor / Cliente)
+- Formato:   MERCADO_COMPRA:[Nombre_Exacto_Del_Futbolista]
+- Ejemplo:   MERCADO_COMPRA:Lionel Messi
+- Uso:       Avisa al rival que un futbolista fue comprado. Al recibirlo,
+             la otra PC ejecuta 'mercado.buscarNombre()' para removerlo
+             inmediatamente de su lista de disponibles.
+
+-----------------------------------------------------------------------
+FASE 3: CONTROL DE FLUJO (PROPUESTAS PARA EL FUTURO)
+-----------------------------------------------------------------------
+
+Comando: JUGADOR_LISTO
+- Remitente: Ambos
+- Formato:   JUGADOR_LISTO:[true/false]
+- Ejemplo:   JUGADOR_LISTO:true
+- Uso:       Para habilitar el botón de "Comenzar Partido" sólo cuando 
+             ambos hayan terminado de armar su equipo o elegir país.
+
+Comando: CHAT_MSG
+- Remitente: Ambos
+- Formato:   CHAT_MSG:[Mensaje_De_Texto]
+- Ejemplo:   CHAT_MSG:¡Buen jugador me quitaste!
+- Uso:       Por si deseas agregar un pequeño cuadro de chat en las 
+             ventanas para que los jugadores hablen mientras fichan.
+
+-----------------------------------------------------------------------
+FASE 4: EL PARTIDO / SIMULACIÓN
+-----------------------------------------------------------------------
+
+Comando: ENVIAR_ALINEACION (Complejo)
+- Remitente: Ambos
+- Formato:   ENVIAR_ALINEACION:[F1],[F2],[F3]...
+- Ejemplo:   ENVIAR_ALINEACION:Ronaldo,Messi,Casillas
+- Uso:       Envía los nombres de los jugadores elegidos para el 11 
+             titular antes de que empiece la simulación del partido.
+
+Comando: ACCION_PARTIDO
+- Remitente: Ambos
+- Formato:   ACCION_PARTIDO:[GOL/FALTA/TARJETA]:[Nombre_Del_Jugador]
+- Ejemplo:   ACCION_PARTIDO:GOL:Lionel Messi
+- Uso:       Sincroniza los eventos que ocurren en la simulación para 
+             que ambas pantallas muestren el mismo marcador.
+=======================================================================
