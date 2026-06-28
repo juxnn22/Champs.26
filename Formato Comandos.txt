@@ -52,13 +52,6 @@ Comando: JUGADOR_LISTO
 - Uso:       Para habilitar el botón de "Comenzar Partido" sólo cuando 
              ambos hayan terminado de armar su equipo o elegir país.
 
-Comando: CHAT_MSG
-- Remitente: Ambos
-- Formato:   CHAT_MSG:[Mensaje_De_Texto]
-- Ejemplo:   CHAT_MSG:¡Buen jugador me quitaste!
-- Uso:       Por si deseas agregar un pequeño cuadro de chat en las 
-             ventanas para que los jugadores hablen mientras fichan.
-
 -----------------------------------------------------------------------
 FASE 4: EL PARTIDO / SIMULACIÓN
 -----------------------------------------------------------------------
