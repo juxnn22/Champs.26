@@ -21,7 +21,8 @@ public class Lector {
                 
                 if (partes.length == 8) {
                     String nombre = partes[0].trim();
-                    String posicion = partes[1].trim();
+                    String pos = ((partes[1]).toUpperCase()).trim();
+                    Posiciones posicion = Posiciones.valueOf(pos);
                     int precio = Integer.parseInt(partes[2].trim());
                     int velocidad = Integer.parseInt(partes[3].trim());
                     int disparo = Integer.parseInt(partes[4].trim());
