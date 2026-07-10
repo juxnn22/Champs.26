@@ -56,6 +56,12 @@ public class Futbolista implements ComandoRed {
         return atajada;
     }
     
+    public int calcularMedia() {
+        int media = this.velocidad + this.pase + this.disparo + this.defensa + this.atajada;
+        media = media / 5;
+        return media;
+    }
+    
     @Override
     public String generarComando(String accion) {
         return (accion + ":" + this.getNombre());

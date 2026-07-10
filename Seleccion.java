@@ -51,5 +51,18 @@ public class Seleccion {
         this.equipo = equipo;
     }
     
+    public String equipoString() {
+        StringBuilder texto = new StringBuilder();
+        
+        for (int i=0; i<this.equipo.size(); i++) {
+            texto.append(this.equipo.get(i).getNombre());
+            
+            if (i < this.equipo.size()) {
+                texto.append(",");
+            }
+        }
+        return texto.toString();
+    }
+    
     
 }

@@ -1,5 +1,6 @@
 package LOGICA;
 
+import Data.Lector;
 import Entidades.Futbolista;
 import Entidades.DT;
 import java.util.ArrayList;
@@ -10,8 +11,8 @@ public class Mercado {
     private static Mercado instancia;
     private ArrayList<Futbolista> disponibles;
     
-    private Mercado(ArrayList<Futbolista> lista) {
-        this.disponibles = lista;
+    private Mercado() {
+        this.disponibles = Lector.leerArchivo("jugadores.csv");
     }
     
     public ArrayList<Futbolista> filtrar(Posiciones posicion) {
@@ -70,14 +71,10 @@ public class Mercado {
         return false;
     }
     
-    public static synchronized Mercado getInstancia(ArrayList<Futbolista> lista) {
-        if (instancia == null) {
-            instancia = new Mercado(lista);
-        }
-        return instancia;
-    }
-    
     public static synchronized Mercado getInstancia() {
+        if (instancia == null) {
+            instancia = new Mercado();
+        }
         return instancia;
     }
 }

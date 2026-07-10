@@ -1,6 +1,7 @@
 package Red;
 
 import Entidades.Futbolista;
+import Interfaces.VentanaRegistro;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -11,6 +12,7 @@ import LOGICA.Mercado;
 import LOGICA.MotorJuego;
 import java.util.List;
 import java.util.ArrayList;
+import Data.Paises;
 
 
 public class ControlRed {
@@ -23,6 +25,7 @@ public class ControlRed {
     private List<RedObserver> sujetos = new ArrayList<>();
     
     private List<Futbolista> equipoRival = new ArrayList<>();
+    private Paises paisRival;
     
     public ControlRed() {
         this.conectado= false;
@@ -38,7 +41,7 @@ public class ControlRed {
         this.escuchar();
     }
     
-    public void iniciarServidor(int puerto) {
+    public void iniciarServidor(int puerto, javax.swing.JFrame ventanaConexion) {
         new Thread(() -> {
             try {
                 System.out.println("Esperando al jugador 2,   Puerto: " + puerto);
@@ -46,6 +49,11 @@ public class ControlRed {
                 this.socket = servidor.accept();
                 this.configurarRed();
                 System.out.println("Jugador 2 Conectado");
+                
+                java.awt.EventQueue.invokeLater(() -> {
+                    ventanaConexion.dispose();
+                    new VentanaRegistro(this).setVisible(true);
+                });
             } catch (IOException e) {
                 System.err.println("Error del servidor.");
             }
@@ -53,13 +61,19 @@ public class ControlRed {
         ).start();
     }
     
-    public void conectarCliente(String ip, int puerto) {
+    public void conectarCliente(String ip, int puerto, javax.swing.JFrame ventanaConexion) {
         new Thread(() -> {
             try {
                 System.out.println("Conectando al servidor: ip:" + ip + " puerto: " + puerto);
                 this.socket = new Socket(ip,puerto);
                 this.configurarRed();
                 System.out.println("Conectado exitosamente");
+                
+                java.awt.EventQueue.invokeLater(() -> {
+                    ventanaConexion.dispose();
+                    new VentanaRegistro(this).setVisible(true);
+                });
+                
             } catch (IOException e) {
                 System.out.println("Error al conectarse al servidor");
             }
@@ -76,6 +90,7 @@ public class ControlRed {
                 case ("REGISTRAR_DT") -> {
                     this.notificarDtRegistrado();
                 } case ("RESERVAR_PAIS") -> {
+                    this.paisRival = Paises.valueOf(partes[1]);
                     this.notificarPaisListo();
                 } case ("MERCADO_COMPRA") -> {
                     String nombre = partes[1];
@@ -93,6 +108,9 @@ public class ControlRed {
                             if (f != null) {
                                 this.equipoRival.add(f);
                             }
+                        }
+                        for (RedObserver r:this.sujetos) {
+                            r.notificarAlineacion();
                         }
                     }
                     this.notificarAlineacionLista();
@@ -212,6 +230,14 @@ public class ControlRed {
 
     public List<Futbolista> getEquipoRival() {
         return equipoRival;
+    }
+
+    public boolean isConectado() {
+        return conectado;
+    }
+
+    public Paises getPaisRival() {
+        return paisRival;
     }
     
     
