@@ -19,17 +19,26 @@ public class Lector {
             while ((linea = br.readLine()) != null) {
                 String[] partes = linea.split(",");
                 
-                if (partes.length == 8) {
+                if (partes.length == 8 || partes.length == 9) {
                     String nombre = partes[0].trim();
-                    String posicion = partes[1].trim();
+                    String pos = ((partes[1]).toUpperCase()).trim();
+                    Posiciones posicion = Posiciones.valueOf(pos);
                     int precio = Integer.parseInt(partes[2].trim());
                     int velocidad = Integer.parseInt(partes[3].trim());
                     int disparo = Integer.parseInt(partes[4].trim());
                     int pase = Integer.parseInt(partes[5].trim());
                     int defensa = Integer.parseInt(partes[6].trim());
                     int atajada = Integer.parseInt(partes[7].trim());
-                    
-                    Futbolista f = new Futbolista(nombre,posicion,precio,velocidad,disparo,pase,defensa,atajada);
+
+                    Data.TonoPiel piel;
+                    if (partes.length == 9) {
+                        piel = Data.TonoPiel.valueOf(partes[8].trim().toUpperCase());
+                    } else {
+                        Data.TonoPiel[] tonos = Data.TonoPiel.values();
+                        piel = tonos[new java.util.Random().nextInt(tonos.length)];
+                    }
+
+                    Futbolista f = new Futbolista(nombre, posicion, precio, velocidad, disparo, pase, defensa, atajada, piel);
                     lista.add(f);
                 }
             }
